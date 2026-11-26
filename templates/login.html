@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login SIAKAD</title>
+</head>
+
+<body>
+
+    {% block content %}
+
+    <!-- Menampilkan Pesan Flash Login Error -->
+     {% with login_messages= get_flashed_messages(category_filter=["login_error"]) %}
+        {% if login_messages %}
+            {% for error_messages in login_messages %}
+                <p>{{ error_messages }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h1>Halaman Login SIAKAD</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div>
+            {{ form.username.label }}
+            {{ form.username() }}
+
+            {% for error in form.username.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            {{ form.password.label }}
+            {{ form.password() }}
+
+            {% for error in form.password.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+
+    {% endblock %}
+
+</body>
+
+</html>

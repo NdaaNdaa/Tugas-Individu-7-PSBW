@@ -1,0 +1,81 @@
+{% extends "base.html" %} 
+
+{% block title %}
+Data Mahasiswa
+{% endblock %}
+
+{% block content %}
+
+<!-- Form untuk Menambah Mahasiswa -->
+<div class="container-fluid">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h4 class="mb-0">Form Tambah Mahasiswa</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <!-- Field NIM -->
+                <div class="mb-3">
+                    {{ form.nim.label(class="form-label") }}
+                    {{ form.nim(class="form-control") }}
+
+                    {% for error in form.nim.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Field Nama -->
+                 <div class="mb-3">
+                    {{ form.nama.label(class="form-label") }}
+                    {{ form.nama(class="form-control") }}
+
+                    {% for error in form.nama.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                 </div>
+
+                 <!-- Field Email -->
+                 <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control") }}
+
+                    {% for error in form.email.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                 </div>
+
+                 <!-- Field Prodi -->
+                 <div class="mb-3">
+                    {{ form.prodi.label(class="form-label") }}
+                    {{ form.prodi(class="form-control") }}
+
+                    {% for error in form.prodi.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                 </div>
+
+                 <!-- Tombol Submit -->
+                  {{ form.submit(class="btn btn-primary") }}
+            
+            </form>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}
